@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="MainScene" extends="Scene">
+  <script type="text/brightscript" uri="pkg:/components/MainScene.brs" />
+  <children>
+
+    <!-- BACKGROUND -->
+    <Rectangle width="1920" height="1080" color="0x07091AFF" />
+    <Rectangle width="1920" height="1" color="0x2A5AAFFF" translation="[0,72]" />
+
+    <!-- TOP BAR -->
+    <Rectangle width="1920" height="72" color="0x060817FF" />
+    <Rectangle translation="[0,0]" width="4" height="72" color="0x3A8FFFFF" />
+    <Label id="appTitle" translation="[22,8]"
+        font="font:LargeBoldSystemFont" color="0x5AAFFFE0" text="IRAN IPTV" />
+    <Label id="clockLabel" translation="[1760,22]" width="140"
+        font="font:SmallBoldSystemFont" color="0x4A8FDFFF"
+        horizAlign="right" text="" />
+
+    <!-- Now-playing mini bar -->
+    <Rectangle id="nowPlayingBar" translation="[380,0]" width="1360" height="72"
+        color="0x0A1830CC" visible="false" />
+    <Label id="nowPlayingTitle" translation="[396,12]" width="1100"
+        font="font:SmallBoldSystemFont" color="0xE8F0FFFF" text="" visible="false" />
+    <Label id="nowPlayingStatus" translation="[396,44]"
+        font="font:SmallSystemFont" color="0xFF4444FF" text="LIVE" visible="false" />
+
+    <!-- HINT / ERROR – second line inside top bar, right of app title -->
+    <Label id="hintLabel" translation="[290,40]" width="1540"
+        font="font:SmallSystemFont" color="0x3A6090FF" text="" />
+    <Label id="errorLabel" translation="[290,40]" width="1540"
+        font="font:SmallBoldSystemFont" color="0xFF6666FF" text="" visible="false" />
+
+    <!-- LEFT – CATEGORIES -->
+    <Rectangle translation="[0,96]" width="290" height="984" color="0x05060FFF" />
+    <Rectangle translation="[290,96]" width="1" height="984" color="0x1A3A6AFF" />
+    <Label translation="[14,108]" font="font:SmallBoldSystemFont"
+        color="0x22406AFF" text="CATEGORIES" />
+    <LabelList id="groupList" translation="[4,132]"
+        itemSize="[282,60]" numRows="15"
+        drawFocusFeedback="true" focusBitmapUri="" visible="false" />
+
+    <!-- MIDDLE – CHANNELS -->
+    <Rectangle translation="[291,96]" width="820" height="984" color="0x05070EFF" />
+    <Rectangle translation="[1111,96]" width="1" height="984" color="0x1A3A6AFF" />
+    <Rectangle translation="[291,96]" width="820" height="36" color="0x080C1CFF" />
+    <Label id="channelHeader" translation="[306,104]" width="580"
+        font="font:SmallBoldSystemFont" color="0x5AAFEFFF" text="" />
+    <Label id="channelCount" translation="[306,104]" width="788"
+        font="font:SmallSystemFont" color="0x22446AFF"
+        horizAlign="right" text="" />
+    <MarkupList id="channelList" translation="[296,134]"
+        itemComponentName="ChannelItem"
+        itemSize="[808,68]" numRows="13"
+        drawFocusFeedback="true" focusBitmapUri="" visible="false" />
+    <Label id="emptyLabel" translation="[296,440]" width="820"
+        horizAlign="center" font="font:MediumBoldSystemFont"
+        color="0x304868FF" text="" visible="false" />
+    <Label id="emptyHint" translation="[296,500]" width="820"
+        horizAlign="center" font="font:SmallSystemFont"
+        color="0x22446AFF" text="Press REW to add a source" visible="false" />
+
+    <!-- RIGHT – DETAIL -->
+    <Rectangle translation="[1112,96]" width="808" height="984" color="0x04050CFF" />
+    <Rectangle id="bigLogoBox" translation="[1140,116]"
+        width="752" height="210" color="0x0A1326FF" />
+    <Rectangle translation="[1140,116]" width="752" height="1" color="0x1A3050FF" />
+    <Rectangle translation="[1140,325]" width="752" height="1" color="0x1A3050FF" />
+    <Poster id="bigLogoImg" translation="[1140,116]"
+        width="752" height="210" loadDisplayMode="scaleToFit"
+        uri="" visible="false" />
+    <Label id="bigLogoFallback" translation="[1140,116]"
+        width="752" height="210"
+        horizAlign="center" vertAlign="center"
+        font="font:LargeBoldSystemFont" color="0x14244AFF" text="TV" />
+
+    <Label id="detailTitle" translation="[1140, 350]" width="752" 
+    font="font:LargeBoldSystemFont" color="0xF0F4FFFF" text="" />
+
+<Label id="detailGroup" translation="[1140, 405]" width="752" 
+    font="font:SmallSystemFont" color="0x4A90DFFF" text="" />
+
+<Rectangle translation="[1140, 440]" width="752" height="1" color="0x14264AFF" />
+
+<Label translation="[1140, 455]" 
+    font="font:SmallBoldSystemFont" color="0x22406AFF" text="NOW ON AIR" />
+
+<Label id="epgNowTitle" translation="[1140, 510]" width="752" 
+    font="font:SmallBoldSystemFont" color="0xC8DCF0FF" text=" " />
+
+<Rectangle translation="[1140, 540]" width="752" height="1" color="0x14264AFF" />
+
+    <!-- badges -->
+    <Rectangle translation="[1140,558]" width="68" height="28" color="0x0C1E3EFF" />
+    <Label id="qualityLabel" translation="[1140,558]" width="68" height="28"
+        horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont"
+        color="0x4AAFFFE0" text=" " />
+    <Rectangle translation="[1222,558]" width="64" height="28" color="0xAA110EEE" />
+    <Label id="liveIndicator" translation="[1222,558]" width="64" height="28"
+        horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont"
+        color="0xFFFFFFFF" text="LIVE" />
+
+    <!-- Add Source button -->
+    <Rectangle id="addSrcBtn" translation="[1140,610]"
+        width="260" height="46" color="0x0C1E3EFF" />
+    <Rectangle translation="[1140,610]" width="3" height="46" color="0x3A8FFFFF" />
+    <Label id="addSrcBtnLabel" translation="[1150,623]" width="248" height="28"
+        horizAlign="center" font="font:SmallBoldSystemFont"
+        color="0x4AAFFFE0" text="+ Add Source" />
+
+    <!-- key hints -->
+    <Rectangle translation="[1112,1030]" width="808" height="50" color="0x050710FF" />
+    <Rectangle translation="[1112,1030]" width="808" height="1" color="0x1A3A6AFF" />
+    <Label id="keyHint1" translation="[1118,1040]" width="790"
+        font="font:SmallSystemFont" color="0x264870FF"
+        text="Sasan" />
+
+    <!-- SEARCH OVERLAY -->
+    <Rectangle id="searchOverlay" width="1920" height="1080"
+        color="0x000000F2" visible="false" />
+    <Rectangle id="searchBox" translation="[540,270]" width="840" height="62"
+        color="0x0C1630FF" visible="false" />
+    <Label id="searchTitle" translation="[560,285]"
+        font="font:SmallBoldSystemFont" color="0x4AAFFFE0"
+        text="SEARCH" visible="false" />
+    <MiniKeyboard id="SearchKeyboard" translation="[540,340]"
+        visible="false" />
+
+    <!-- VIDEO -->
+    <Video id="myVideo" width="1920" height="1080" translation="[0,0]"
+        visible="false" enableUI="false" enableTrickPlay="false" />
+
+    <!-- BUFFER OVERLAY -->
+    <Rectangle id="bufferOverlay" width="1920" height="1080"
+        color="0x000000F0" visible="false" />
+    <BusySpinner id="bufferSpinner" translation="[910,420]" visible="false" />
+    <Label id="bufferTitle" translation="[0,526]" width="1920"
+        horizAlign="center" font="font:LargeBoldSystemFont"
+        color="0xF0F4FFFF" text="" visible="false" />
+    <Label id="bufferStatus" translation="[0,592]" width="1920"
+        horizAlign="center" font="font:SmallSystemFont"
+        color="0x4A90DFFF" text="Connecting..." visible="false" />
+    <Label id="retryDots" translation="[0,628]" width="1920"
+        horizAlign="center" font="font:SmallSystemFont"
+        color="0x2A5A8AFF" text="" visible="false" />
+
+    <!-- INFO BAR (playback) -->
+    <Rectangle id="infoOverlay" translation="[0,870]" width="1920" height="210"
+        color="0x000000D8" visible="false" />
+    <Rectangle id="infoAccentLine" translation="[0,870]" width="1920" height="3"
+        color="0x4A9FFFFF" visible="false" />
+    <Rectangle id="infoLogoBox" translation="[30,882]"
+        width="140" height="140" color="0x0C1428FF" visible="false" />
+    <Poster id="infoLogoImg" translation="[30,882]"
+        width="140" height="140" loadDisplayMode="scaleToFit"
+        uri="" visible="false" />
+    <Label id="infoLogoFallback" translation="[30,882]"
+        width="140" height="140"
+        horizAlign="center" vertAlign="center"
+        font="font:LargeBoldSystemFont" color="0x162440FF"
+        text="TV" visible="false" />
+    <Label id="infoTitle" translation="[188,888]" width="1380"
+        font="font:LargeBoldSystemFont" color="0xF0F4FFFF"
+        text="" visible="false" />
+    <Label id="infoCategory" translation="[188,958]" width="1200"
+        font="font:SmallSystemFont" color="0x4A90DFFF"
+        text="" visible="false" />
+    <Rectangle id="liveBadge" translation="[1626,886]"
+        width="90" height="28" color="0xBB0808EE" visible="false" />
+    <Label id="liveBadgeText" translation="[1628,889]" width="86" height="22"
+        horizAlign="center" font="font:SmallBoldSystemFont"
+        color="0xFFFFFFFF" text="LIVE" visible="false" />
+    <Label id="skipHint" translation="[1730,888]" width="168"
+        font="font:SmallSystemFont" color="0x2A5888FF"
+        text="UP/DN: Ch" visible="false" />
+
+    <!-- INITIAL LOADING -->
+    <BusySpinner id="spinner" translation="[940,480]" visible="true" />
+    <Label id="loadingLabel" translation="[0,554]" width="1920"
+        horizAlign="center" font="font:SmallSystemFont"
+        color="0x4A90DFFF" text="Loading playlist..." visible="true" />
+
+    <Timer id="infoTimer"     duration="5"  repeat="false" />
+    <Timer id="bufferTimer"   duration="30" repeat="false" />
+    <Timer id="watchdogTimer" duration="60" repeat="false" />
+    <Timer id="retryTimer"    duration="2"  repeat="false" />
+    <Timer id="clockTimer"    duration="1"  repeat="true"  />
+
+  </children>
+</component>
